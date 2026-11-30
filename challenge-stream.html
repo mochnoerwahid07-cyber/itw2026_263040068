@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>TeknoIn | Tech Reviewer & Live Streamer</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      
+    }
+
+    html {
+      scroll-behavior: smooth;
+      
+    }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: linear-gradient(135deg, #090d16, #162033);
+      color: #f1f5f9;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* 1. Promo Banner */
+    .top-banner {
+      background: linear-gradient(to right, #f59e0b, #facc15);
+      color: #090d16;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.45);
+      
+    }
+
+
+    .navbar {
+      background-color: rgba(15, 23, 42, 0.95);
+      padding: 16px 50px;
+      border-bottom: 2px solid #1e293b;
+      overflow: auto;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+  .navbar .nav-logo {
+      float: left;
+      color: #38bdf8;
+      font-size: 24px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: 1.5px;
+    }
+
+    .navbar .nav-logo span {
+      
+      color: #facc15;
+    }
+
+    .navbar .nav-menu {
+      float: right;
+      
+      list-style: none;
+      margin-top: 5px;
+    }
+
+    .navbar .nav-menu li {
+      display: inline-block;
+      margin-left: 28px;
+    }
+
+    .navbar .nav-menu li a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      position: relative;
+      transition: color 0.3s ease;
+      
+    }
+
+    .navbar .nav-menu li a:hover {
+      color: #38bdf8;
+    }
+    
+
+    .navbar .nav-menu li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2.5px;
+      left: 0;
+      bottom: -5px;
+      background: linear-gradient(to right, #38bdf8, #ec4899);
+      transition: width 0.3s ease;
+    }
+
+    .navbar .nav-menu li a:hover::after {
+      width: 100%;
+      
+    }
+
+    main {
+      width: 90%;
+      max-width: 1020px;
+      margin: 42px auto;
+    }
+
+    :is(.bio h2, .schedule h3, .gallery h3) {
+      
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      
+    }
+
+    main .bio {
+      background-color: #162033;
+      padding: 36px;
+      border-radius: 18px;
+      margin-bottom: 52px;
+    border: 1px solid #293548;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+      overflow: auto;
+      
+    }
+
+    main .bio .bio-img {
+      float: left;
+      width: 165px;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-right: 24px;
+      margin-bottom: 8px;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      
+    }
+
+    main .bio h2 {
+      margin-bottom: 14px;
+      font-size: 32px;
+      background: linear-gradient(to right, #38bdf8, #ec4899);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      
+    }
+
+    main .bio p {
+      margin-bottom: 14px;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+
+    main .bio p:last-child {
+      margin-bottom: 0;
+    }
+
+
+    main .card-container {
+      margin-bottom: 60px;
+      text-align: center;
+    }
+
+    main .card-container .profile-wrapper {
+      display: inline-block;
+      border: 5px solid #e2e8f0;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      
+      box-shadow:
+        0 0 25px rgba(56, 189, 248, 0.45),
+        0 0 65px rgba(59, 130, 246, 0.25),
+        0 24px 48px rgba(0, 0, 0, 0.65);
+        
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    main .card-container .profile-wrapper:hover {
+      transform: scale(1.015);
+      
+      box-shadow:
+        0 0 32px rgba(56, 189, 248, 0.65),
+        0 0 80px rgba(236, 72, 153, 0.3),
+        0 28px 55px rgba(0, 0, 0, 0.75);
+        
+    }
+
+    main .card-container .profile-wrapper img {
+      width: 100%;
+      max-width: 640px;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+
+    main .card-container .profile-wrapper .badge {
+      background-color: #ef4444;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      letter-spacing: 1.2px;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.75), 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+    main .schedule {
+      background-color: #0d1424;
+      padding: 32px;
+      border: 1px dashed #38bdf8;
+      margin-bottom: 60px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    main .schedule h3 {
+      margin-bottom: 22px;
+      text-align: center;
+      font-size: 24px;
+      color: #f8fafc;
+      
+    }
+
+    main .schedule ul {
+      list-style: none;
+      text-align: center;
+      
+    }
+
+    main .schedule ul li {
+      margin-bottom: 10px;
+      padding: 12px 16px;
+      border-radius: 8px;
+     font-size: 15px;
+      transition: all 0.3s ease;
+      
+    }
+
+    main .schedule ul li:nth-child(even) {
+      background-color: rgba(56, 189, 248, 0.12);
+    }
+
+    main .schedule ul li:hover {
+      transform: scale(1.03);
+      color: #38bdf8;
+   background-color: rgba(56, 189, 248, 0.18);
+    }
+
+    main .schedule ul li b {
+      color: #38bdf8;
+      
+    }
+
+    main .gallery {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    main .gallery h3 {
+      text-align: left;
+      font-size: 24px;
+      margin-bottom: 28px;
+      border-left: 6px solid #38bdf8;
+      padding-left: 15px;
+      color: #f8fafc;
+    }
+
+    main .gallery .video-item {
+      display: inline-block;
+      vertical-align: top;
+      width: 23%;
+      margin: 0.8%;
+      background-color: #162033;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #293548;
+      text-align: left;
+      transition: all 0.3s ease;
+    }
+
+    main .gallery .video-item:hover {
+      box-shadow: 0 12px 24px rgba(56, 189, 248, 0.3);
+      transform: translateY(-6px);
+      border-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    main .gallery:has(.video-item:hover) .video-item:not(:hover) {
+      opacity: 0.45;
+      filter: grayscale(85%);
+    }
+
+    main .gallery .video-item img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      display: block;
+    }
+
+    main .gallery .video-item .video-info {
+      padding: 15px;
+    }
+
+    main .gallery .video-item .video-info h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #f1f5f9;
+      line-height: 1.4;
+    }
+
+    main .gallery .video-item .video-info p {
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+    .chat-btn {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 66px;
+      height: 66px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #ffffff;
+      border-radius: 50%;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 28px;
+      text-align: center;
+      line-height: 66px;
+      z-index: 10000;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.55);
+      transition: all 0.3s ease;
+    }
+
+    .chat-btn:hover {
+      background: linear-gradient(135deg, #0369a1, #0ea5e9);
+      transform: scale(1.12) translateY(-5px);
+      box-shadow: 0 16px 34px rgba(56, 189, 248, 0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-banner">
+    ⚡ MERCH & DESKMAT EDISI TERBATAS! GUNAKAN KODE "TEKNO20" UNTUK DISKON 20% SEMUA AKSESORIS SETUP.
+  </div>
+
+  <nav class="navbar">
+    
+    <a href="#" class="nav-logo">TEKNO<span>IN</span></a>
+    <ul class="nav-menu">
+      
+      <li><a href="#about">Home</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#schedule">About</a></li>
+      
+    </ul>
+  </nav>
+
+  <main>
+    <section class="bio" id="about">
+      <img src="https://images.unsplash.com/photo-1676151216180-730ba55119f5?q=80&w=1364&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Host TeknoIn Pegang Ponsel" class="bio-img">
+      
+      <h2>Halo Guys, Selamat Datang di TeknoIn!</h2>
+      
+      <p>Halo, saya Raka dari TeknoIn! Seorang pengulas gadget dan kreator teknologi yang sudah membedah ribuan smartphone, laptop, hingga perangkat rumah pintar sejak tahun 2019. Berawal dari merekam video unboxing di meja belajar sederhana, kini TeknoIn hadir menemani kalian memilih gadget terbaik yang paling masuk akal secara harga dan performa.</p>
+      
+      <p>Di sesi live stream maupun video ulasan kami, tidak ada istilah spesifikasi manis di atas kertas saja. Semua diuji langsung secara jujur—mulai dari ketahanan baterai, suhu saat render dan gaming, hingga kualitas kamera di kondisi minim cahaya supaya kalian tidak salah beli sebelum checkout!</p>
+      
+    </section>
+
+    <section class="card-container">
+      <figure class="profile-wrapper">
+        <span class="badge">● LIVE NOW</span>
+        
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&h=550&q=80" alt="Live Review Laptop Terbaru">
+        
+      </figure>
+    </section>
+
+    <section class="schedule" id="schedule">
+      <h3>💻 Jadwal Live Review & Bedah Gadget</h3>
+      
+      <ul>
+        
+        <li>Senin: <strong>19.30 - 21.30 WIB</strong> (Unboxing & First Impression HP Baru)</li>
+        
+        <li>Rabu: <strong>20.00 - 22.00 WIB</strong> (Uji Performa & Suhu Laptop Kerja/Gaming)</li>
+        
+        <li>Jumat: <strong>20.30 - 22.30 WIB</strong> (Konsultasi & Rekomendasi Gadget Sesuai Budget)</li>
+        <li>Sabtu: <strong>16.00 - 18.00 WIB</strong> (Bedah Setup Meja Kerja & Giveaway Aksesoris)</li>
+        
+      </ul>
+    </section>
+
+    <section class="gallery" id="videos">
+      <h3>Latest Tech Highlights</h3>
+
+      <figure class="video-item">
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=400&h=250&q=80" alt="Review Laptop Tipis">
+        
+        <figcaption class="video-info">
+          
+          <h4>Review Laptop 15 Jutaan Paling Kencang Tahun Ini!</h4>
+          <p>1.4M Views • 12 hours ago</p>
+          
+        </figcaption>
+      </figure>
+
+      <figure class="video-item">
+        <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=400&h=250&q=80" alt="Review Tablet">
+        
+        <figcaption class="video-info">
+          
+          <h4>Tablet Tipis Ini Sudah Bisa Gantikan Laptop Kuliah?</h4>
+          <p>920K Views • 2 days ago</p>
+          
+        </figcaption>
+      </figure>
+
+      <figure class="video-item">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=400&h=250&q=80" alt="Review Kamera Ponsel">
+
+        <figcaption class="video-info">
+          
+          <h4>Tes Kamera HP Flagship Malam Hari, Hasilnya Bikin Kaget!</h4>
+          <p>2.1M Views • 4 days ago</p>
+          
+        </figcaption>
+      </figure>
+
+      <figure class="video-item">
+        <img src="https://images.unsplash.com/photo-1617597837929-b34c021186f3?auto=format&fit=crop&w=400&h=250&q=80" alt="Rekomendasi HP Midrange">
+        <figcaption class="video-info">
+          <h4>5 HP 3 Jutaan Paling Layak Beli Sebelum Akhir Tahun!</h4>
+          <p>680K Views • 1 week ago</p>
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <a href="#" class="chat-btn" title="Tanya Rekomendasi Gadget">💬</a>
+
+</body>
+</html>

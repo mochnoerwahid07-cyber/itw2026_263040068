@@ -83,6 +83,25 @@
       border-radius: 50%;
     }
     
+    .cobafixed {
+      position: fixed;
+    }
+  
+  
+  .cobastiki {
+    position: sticky;
+    top: 0;
+  }
+  
+  .topbar {
+    width: inherit;
+    height: 50px;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 2;
+  }
+  
   </style>
 </head>
 
@@ -91,14 +110,14 @@
   <h1>Eksperimen CSS Position</h1>
   
   <h2>1. Position: Static (Normal Flow)</h2>
-  <div class="box satu">1</div>
-  <div class="box dua">2</div>
+  <div class="box satu cobafixed">1</div>
+  <div class="box dua cobafixed topbar">2</div>
   <div class="box tiga">3</div>
   
   
   <h2>2. Position: Relative</h2>
-  <div class="box satu cobarelatif">1</div>
-  <div class="box dua">2</div>
+  <div class="box satu ">1</div>
+  <div class="box dua ">2</div>
   <div class="box tiga">3</div>
   
   <h2>3. Position: Absolute (Relatif ke Body)</h2>
