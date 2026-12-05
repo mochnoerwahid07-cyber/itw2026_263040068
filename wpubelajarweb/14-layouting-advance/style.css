@@ -1,0 +1,42 @@
+html {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flexbox-cont {
+  max-width: 1000px;
+  display: flex;
+  background-color: blue;
+  /*justify-content: space-evenly;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-direction: column;*/
+}
+
+.flexbox-item {
+  width: 100px;
+  background-color: lightcyan;
+  border: 2px solid darkcyan;
+  margin: 10px;
+}
+
+.flexbox1 {
+  min-height: 50px;
+  order: 3;
+  align-self: start;
+}
+
+.flexbox2 {
+  min-height: 100px;
+  order: 2;
+  align-self: center;
+}
+
+.flexbox3 {
+  min-height: 150px;
+  order: 1;
+  align-self: end;
+}
